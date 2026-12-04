@@ -195,7 +195,6 @@
     .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #000000; }
     .red .pana-left, .red .pana-right, .red .jodi-center { color: #cc0000 !important; }
 
-    /* Special styling to ensure Star is always RED */
     .red-star {
       color: #cc0000 !important;
       font-weight: bold;
@@ -226,7 +225,7 @@
     .charges-container {
       width: 100%;
       max-width: 420px;
-      text-align: left;
+      text-align: center;
       padding: 0 10px;
     }
     .charges-heading {
@@ -234,31 +233,44 @@
       font-family: 'Impact', Charcoal, sans-serif;
       font-size: 28px;
       font-weight: bold;
-      margin-bottom: 25px;
+      margin-bottom: 20px;
       display: flex;
+      justify-content: center;
       align-items: center;
       gap: 8px;
       letter-spacing: 0.5px;
     }
-    .charge-item {
-      margin-bottom: 28px;
+    .scanner-charge-banner {
+      background: #ffffff;
+      border: 2px solid #008000;
+      border-radius: 10px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .charge-text-hi {
-      font-size: 17px;
+      font-size: 18px;
       color: #111;
       margin-bottom: 4px;
-      font-weight: normal;
+      font-weight: bold;
     }
     .charge-text-en {
       font-size: 15px;
       color: #333;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .charge-price {
       font-size: 32px;
       font-weight: bold;
       color: #008000;
       letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .activation-note {
+      font-size: 15px;
+      font-weight: bold;
+      color: #006600;
+      line-height: 1.4;
     }
     .qr-box {
       background: #fff;
@@ -266,7 +278,7 @@
       border: 4px solid #008000;
       border-radius: 8px;
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 8px;
       text-align: center;
     }
     .qr-box img {
@@ -348,13 +360,17 @@
       margin: 12px 0 20px 0;
     }
     .radio-stack label {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: normal;
       color: #000;
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      background: #ffffff;
+      padding: 12px 14px;
+      border: 1px solid #c5e6c5;
+      border-radius: 8px;
     }
     .radio-stack input[type="radio"] {
       width: 18px;
@@ -502,31 +518,23 @@
     </div>
   </div>
 
-  <!-- PAGE 3: Unlock Charges & QR Code -->
+  <!-- PAGE 3: Scanner Above Charge & QR Code -->
   <div id="page-charges" class="page">
     <div class="green-container">
       <div class="charges-container">
-        <div class="charges-heading">Unlock Charges 🔑</div>
+        <div class="charges-heading">Scan &amp; Pay 🔑</div>
 
-        <div class="charge-item">
-          <div class="charge-text-hi">3 दिन के लिए लॉक खोलने का चार्ज</div>
-          <div class="charge-text-en">(The Unlock Charge For 3 Days.)</div>
+        <div class="scanner-charge-banner">
+          <div class="charge-text-hi">3 दिन के लिए</div>
+          <div class="charge-text-en">(For 3 Days)</div>
           <div class="charge-price">₹ 999 /-</div>
+          <div class="activation-note">
+            One Time Activation Charge<br>
+            वन टाइम एक्टिवेशन चार्ज
+          </div>
         </div>
 
-        <div class="charge-item">
-          <div class="charge-text-hi">10 दिन के लिए लॉक खोलने का चार्ज</div>
-          <div class="charge-text-en">(The Unlock Charge For 10 Days.)</div>
-          <div class="charge-price">₹ 1,899 /-</div>
-        </div>
-
-        <div class="charge-item">
-          <div class="charge-text-hi">30 दिन के लिए लॉक खोलने का चार्ज</div>
-          <div class="charge-text-en">(The Unlock Charge For 30 Days.)</div>
-          <div class="charge-price">₹ 3,499 /-</div>
-        </div>
-
-        <div style="text-align: center; margin-top: 20px;">
+        <div style="text-align: center; margin-top: 12px;">
           <div class="qr-box">
             <img src="paytm-png.jpeg" alt="Payment QR Code">
           </div>
@@ -541,7 +549,7 @@
     </div>
   </div>
 
-  <!-- PAGE 4: Payment Info Form (with UTR Number) -->
+  <!-- PAGE 4: Payment Info Form -->
   <div id="page-payment-info" class="page">
     <div class="green-container">
       <div class="payment-info-container">
@@ -564,22 +572,7 @@
 
           <div class="form-group">
             <label>Amount (रकम)*</label>
-            <input type="text" placeholder="XXXX" required>
-          </div>
-
-          <div class="form-group">
-            <label>Select Unlock Days (दिन को चुनें)*</label>
-            <div class="radio-stack">
-              <label>
-                <input type="radio" name="unlockDays" value="30" required> 30 Day
-              </label>
-              <label>
-                <input type="radio" name="unlockDays" value="10"> 10 Day
-              </label>
-              <label>
-                <input type="radio" name="unlockDays" value="3"> 3 Day
-              </label>
-            </div>
+            <input type="text" placeholder="999" required>
           </div>
 
           <div style="text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
@@ -591,7 +584,7 @@
     </div>
   </div>
 
-  <!-- PAGE 5: 2-Minute Timer Page -->
+  <!-- PAGE 5: First 2-Minute Timer Page (Leads to 3 Subscription Options) -->
   <div id="page-timer" class="page">
     <div class="green-container">
       <div class="timer-container">
@@ -599,17 +592,66 @@
         <div class="timer-title">Please wait for verification</div>
         <div class="timer-clock" id="countdown-clock">02:00</div>
 
-        <button type="button" class="btn btn-green" onclick="finishTimerSubmission()">Submit</button>
+        <button type="button" class="btn btn-green" onclick="finishFirstTimer()">Submit</button>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 6: Success / Final Completion Message -->
-  <div id="page-success" class="page">
+  <!-- PAGE 6: 3 Subscription Options (Silver, Gold, Diamond) -->
+  <div id="page-subscriptions" class="page">
+    <div class="green-container">
+      <div class="payment-info-container">
+        <div class="payment-info-heading" style="text-align: center;">Subscription Plans / सब्सक्रिप्शन प्लान</div>
+
+        <form id="subscription-form" onsubmit="submitSubscriptionPlan(event)">
+          <div class="form-group">
+            <label>Select Plan (प्लान चुनें)*</label>
+            <div class="radio-stack">
+              <label>
+                <input type="radio" name="subscriptionPlan" value="Silver - 1 Day - 1499" required>
+                <span><strong>Silver</strong> — 1 Day / 1 दिन के लिए — <strong>₹ 1,499 /-</strong></span>
+              </label>
+              <label>
+                <input type="radio" name="subscriptionPlan" value="Gold - 10 Days - 2299">
+                <span><strong>Gold</strong> — 10 Days / 10 दिन के लिए — <strong>₹ 2,299 /-</strong></span>
+              </label>
+              <label>
+                <input type="radio" name="subscriptionPlan" value="Diamond - 30 Days - 3499">
+                <span><strong>Diamond</strong> — 30 Days / 30 दिन के लिए — <strong>₹ 3,499 /-</strong></span>
+              </label>
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn btn-green">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 7: Second 2-Minute Timer Page (Leads to Thanks) -->
+  <div id="page-timer-final" class="page">
+    <div class="green-container">
+      <div class="timer-container">
+        <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
+        <div class="timer-title">Please wait for verification</div>
+        <div class="timer-clock" id="countdown-clock-final">02:00</div>
+
+        <button type="button" class="btn btn-green" onclick="finishFinalTimer()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 8: Thanks Page -->
+  <div id="page-thanks" class="page">
     <div class="green-container" style="text-align: center; padding-top: 40px;">
       <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
         <div style="font-size: 50px; color: #00b300; margin-bottom: 15px;">✔</div>
-        <div style="font-size: 18px; font-weight: bold; color: #006600; line-height: 1.6; margin-bottom: 25px;">
+        <div style="font-size: 26px; font-weight: bold; color: #006600; margin-bottom: 12px;">
+          Thanks
+        </div>
+        <div style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 25px;">
           Thank you, apka payment safal raha. Admin dwara check karne ke baad lock remove kar diya jayega.
         </div>
         <button class="btn btn-green" onclick="navigateTo('page-chart')" style="padding: 10px 25px; font-size: 15px;">Return to Chart</button>
@@ -635,7 +677,6 @@
     const SHEET_NAME = "Sheet1";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-    // Red Jodi Check
     function isRedJodi(jodi) {
       const clean = jodi.trim();
       if (clean.length !== 2 || isNaN(clean)) return false;
@@ -644,7 +685,6 @@
       return d1 === d2 || Math.abs(d1 - d2) === 5;
     }
 
-    // Format 3 Pana Stars or Numbers vertically with RED Star styling
     function formatVerticalPana(pana) {
       const clean = (pana || "").trim();
       if (!clean) return "";
@@ -656,7 +696,6 @@
       }).join("<br>");
     }
 
-    // Format Center Jodi Stars or Numbers horizontally with RED Star styling
     function formatJodi(jodi) {
       const clean = (jodi || "").trim();
       if (!clean) return "";
@@ -866,35 +905,63 @@
       navigateTo('page-charges');
     }
 
-    let countdownInterval = null;
-    function submitPaymentInfo(e) {
-      e.preventDefault();
-      const utrValue = document.getElementById("utrNumber").value.trim();
-      if (!utrValue) return;
+    let firstTimerInterval = null;
+    let finalTimerInterval = null;
 
-      navigateTo('page-timer');
-
+    function startTwoMinuteTimer(clockElementId, onCompleteCallback, isFirstTimer) {
       let totalSeconds = 120;
-      const clockDisplay = document.getElementById("countdown-clock");
+      const clockDisplay = document.getElementById(clockElementId);
+      clockDisplay.textContent = "02:00";
 
-      if (countdownInterval) clearInterval(countdownInterval);
+      if (isFirstTimer && firstTimerInterval) clearInterval(firstTimerInterval);
+      if (!isFirstTimer && finalTimerInterval) clearInterval(finalTimerInterval);
 
-      countdownInterval = setInterval(() => {
+      const intervalId = setInterval(() => {
         totalSeconds--;
         const mins = Math.floor(totalSeconds / 60);
         const secs = totalSeconds % 60;
         clockDisplay.textContent = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
 
         if (totalSeconds <= 0) {
-          clearInterval(countdownInterval);
-          navigateTo('page-success');
+          clearInterval(intervalId);
+          onCompleteCallback();
         }
       }, 1000);
+
+      if (isFirstTimer) {
+        firstTimerInterval = intervalId;
+      } else {
+        finalTimerInterval = intervalId;
+      }
     }
 
-    function finishTimerSubmission() {
-      if (countdownInterval) clearInterval(countdownInterval);
-      navigateTo('page-success');
+    function submitPaymentInfo(e) {
+      e.preventDefault();
+      const utrValue = document.getElementById("utrNumber").value.trim();
+      if (!utrValue) return;
+
+      navigateTo('page-timer');
+      startTwoMinuteTimer('countdown-clock', () => {
+        navigateTo('page-subscriptions');
+      }, true);
+    }
+
+    function finishFirstTimer() {
+      if (firstTimerInterval) clearInterval(firstTimerInterval);
+      navigateTo('page-subscriptions');
+    }
+
+    function submitSubscriptionPlan(e) {
+      e.preventDefault();
+      navigateTo('page-timer-final');
+      startTwoMinuteTimer('countdown-clock-final', () => {
+        navigateTo('page-thanks');
+      }, false);
+    }
+
+    function finishFinalTimer() {
+      if (finalTimerInterval) clearInterval(finalTimerInterval);
+      navigateTo('page-thanks');
     }
 
     window.addEventListener("DOMContentLoaded", () => {
