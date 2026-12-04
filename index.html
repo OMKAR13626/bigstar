@@ -299,7 +299,7 @@
       font-family: 'Impact', Charcoal, sans-serif;
       font-size: 28px;
       font-weight: bold;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
       letter-spacing: 0.5px;
     }
     .form-group {
@@ -353,30 +353,99 @@
       font-size: 15px;
       color: #555;
     }
-    .radio-stack {
+
+    /* Separate Subscription Plan Boxes with Tier Logos */
+    .plan-boxes-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin: 12px 0 20px 0;
+      gap: 14px;
+      margin: 14px 0 22px 0;
     }
-    .radio-stack label {
-      font-size: 18px;
-      font-weight: normal;
-      color: #000;
+    .plan-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 2px solid #b5dfb5;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .plan-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .plan-card.plan-silver {
+      border-left: 6px solid #7f8c8d;
+    }
+    .plan-card.plan-gold {
+      border-left: 6px solid #d4af37;
+    }
+    .plan-card.plan-diamond {
+      border-left: 6px solid #0099cc;
+    }
+    .plan-card.selected {
+      border-color: #008000;
+      background: #f4fff4;
+      box-shadow: 0 4px 12px rgba(0,128,0,0.16);
+    }
+    .plan-left {
       display: flex;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
-      background: #ffffff;
-      padding: 12px 14px;
-      border: 1px solid #c5e6c5;
-      border-radius: 8px;
     }
-    .radio-stack input[type="radio"] {
-      width: 18px;
-      height: 18px;
+    .plan-logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .logo-silver {
+      background: #eef1f4;
+      border: 2px solid #95a5a6;
+    }
+    .logo-gold {
+      background: #fff9db;
+      border: 2px solid #e6b800;
+    }
+    .logo-diamond {
+      background: #e3f7ff;
+      border: 2px solid #00a8e8;
+    }
+    .plan-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .plan-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+    }
+    .plan-duration {
+      font-size: 14px;
+      color: #444;
+      font-weight: bold;
+    }
+    .plan-price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #008000;
+      margin-top: 2px;
+    }
+    .plan-radio {
+      width: 20px;
+      height: 20px;
       accent-color: #008000;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .timer-container {
@@ -597,29 +666,52 @@
     </div>
   </div>
 
-  <!-- PAGE 6: 3 Subscription Options (Silver, Gold, Diamond) -->
+  <!-- PAGE 6: 3 Separate Subscription Boxes with Logos (Silver, Gold, Diamond) -->
   <div id="page-subscriptions" class="page">
     <div class="green-container">
       <div class="payment-info-container">
         <div class="payment-info-heading" style="text-align: center;">Subscription Plans / सब्सक्रिप्शन प्लान</div>
 
         <form id="subscription-form" onsubmit="submitSubscriptionPlan(event)">
-          <div class="form-group">
-            <label>Select Plan (प्लान चुनें)*</label>
-            <div class="radio-stack">
-              <label>
-                <input type="radio" name="subscriptionPlan" value="Silver - 1 Day - 1499" required>
-                <span><strong>Silver</strong> — 1 Day / 1 दिन के लिए — <strong>₹ 1,499 /-</strong></span>
-              </label>
-              <label>
-                <input type="radio" name="subscriptionPlan" value="Gold - 10 Days - 2299">
-                <span><strong>Gold</strong> — 10 Days / 10 दिन के लिए — <strong>₹ 2,299 /-</strong></span>
-              </label>
-              <label>
-                <input type="radio" name="subscriptionPlan" value="Diamond - 30 Days - 3499">
-                <span><strong>Diamond</strong> — 30 Days / 30 दिन के लिए — <strong>₹ 3,499 /-</strong></span>
-              </label>
-            </div>
+          <div class="plan-boxes-stack">
+            <!-- Silver Box -->
+            <label class="plan-card plan-silver" onclick="selectPlanCard(this)">
+              <span class="plan-left">
+                <span class="plan-logo-badge logo-silver" aria-hidden="true">🥈</span>
+                <span class="plan-details">
+                  <span class="plan-name">Silver / सिल्वर</span>
+                  <span class="plan-duration">1 Day / 1 दिन के लिए</span>
+                  <span class="plan-price">₹ 1,499 /-</span>
+                </span>
+              </span>
+              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Silver - 1 Day - 1499" required>
+            </label>
+
+            <!-- Gold Box -->
+            <label class="plan-card plan-gold" onclick="selectPlanCard(this)">
+              <span class="plan-left">
+                <span class="plan-logo-badge logo-gold" aria-hidden="true">🥇</span>
+                <span class="plan-details">
+                  <span class="plan-name">Gold / गोल्ड</span>
+                  <span class="plan-duration">10 Days / 10 दिन के लिए</span>
+                  <span class="plan-price">₹ 2,299 /-</span>
+                </span>
+              </span>
+              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Gold - 10 Days - 2299">
+            </label>
+
+            <!-- Diamond Box -->
+            <label class="plan-card plan-diamond" onclick="selectPlanCard(this)">
+              <span class="plan-left">
+                <span class="plan-logo-badge logo-diamond" aria-hidden="true">💎</span>
+                <span class="plan-details">
+                  <span class="plan-name">Diamond / डायमंड</span>
+                  <span class="plan-duration">30 Days / 30 दिन के लिए</span>
+                  <span class="plan-price">₹ 3,499 /-</span>
+                </span>
+              </span>
+              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Diamond - 30 Days - 3499">
+            </label>
           </div>
 
           <div style="text-align: center;">
@@ -676,6 +768,13 @@
     const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
     const SHEET_NAME = "Sheet1";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+    function selectPlanCard(clickedCard) {
+      document.querySelectorAll(".plan-card").forEach(card => card.classList.remove("selected"));
+      clickedCard.classList.add("selected");
+      const radio = clickedCard.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    }
 
     function isRedJodi(jodi) {
       const clean = jodi.trim();
