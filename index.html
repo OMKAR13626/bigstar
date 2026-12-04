@@ -352,9 +352,9 @@
     .file-chosen-text {
       font-size: 15px;
       color: #555;
+      word-break: break-all;
     }
 
-    /* Separate Subscription Plan Boxes with Tier Logos */
     .plan-boxes-stack {
       display: flex;
       flex-direction: column;
@@ -587,7 +587,7 @@
     </div>
   </div>
 
-  <!-- PAGE 3: Scanner Above Charge & QR Code -->
+  <!-- PAGE 3: Initial Scanner Above Charge & QR Code -->
   <div id="page-charges" class="page">
     <div class="green-container">
       <div class="charges-container">
@@ -618,7 +618,7 @@
     </div>
   </div>
 
-  <!-- PAGE 4: Payment Info Form -->
+  <!-- PAGE 4: Initial Payment Info Form -->
   <div id="page-payment-info" class="page">
     <div class="green-container">
       <div class="payment-info-container">
@@ -634,14 +634,14 @@
             <label>Upload Payment Screenshot*</label>
             <div class="file-upload-box">
               <label for="paymentSlip" class="choose-file-btn">Choose File</label>
-              <input type="file" id="paymentSlip" accept="image/*" onchange="updateFileName(this)" required>
+              <input type="file" id="paymentSlip" accept="image/*" onchange="updateFileName(this, 'file-chosen-label')" required>
               <span class="file-chosen-text" id="file-chosen-label">No file chosen</span>
             </div>
           </div>
 
           <div class="form-group">
-            <label>Amount (रकम)*</label>
-            <input type="text" placeholder="999" required>
+            <label for="initAmount">Amount (रकम)*</label>
+            <input type="text" id="initAmount" placeholder="999" required>
           </div>
 
           <div style="text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
@@ -684,7 +684,7 @@
                   <span class="plan-price">₹ 1,499 /-</span>
                 </span>
               </span>
-              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Silver - 1 Day - 1499" required>
+              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Silver - 1 Day - 1499" data-title="Silver / सिल्वर" data-duration="1 Day / 1 दिन के लिए" data-price="₹ 1,499 /-" data-amount="1499" required>
             </label>
 
             <!-- Gold Box -->
@@ -697,7 +697,7 @@
                   <span class="plan-price">₹ 2,299 /-</span>
                 </span>
               </span>
-              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Gold - 10 Days - 2299">
+              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Gold - 10 Days - 2299" data-title="Gold / गोल्ड" data-duration="10 Days / 10 दिन के लिए" data-price="₹ 2,299 /-" data-amount="2299">
             </label>
 
             <!-- Diamond Box -->
@@ -710,7 +710,7 @@
                   <span class="plan-price">₹ 3,499 /-</span>
                 </span>
               </span>
-              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Diamond - 30 Days - 3499">
+              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Diamond - 30 Days - 3499" data-title="Diamond / डायमंड" data-duration="30 Days / 30 दिन के लिए" data-price="₹ 3,499 /-" data-amount="3499">
             </label>
           </div>
 
@@ -722,7 +722,73 @@
     </div>
   </div>
 
-  <!-- PAGE 7: Second 2-Minute Timer Page (Leads to Thanks) -->
+  <!-- PAGE 6B: Subscription Scanner & QR Code (After Selecting Plan) -->
+  <div id="page-sub-charges" class="page">
+    <div class="green-container">
+      <div class="charges-container">
+        <div class="charges-heading">Scan &amp; Pay Plan 🔑</div>
+
+        <div class="scanner-charge-banner">
+          <div class="charge-text-hi" id="sub-plan-title">Selected Plan</div>
+          <div class="charge-text-en" id="sub-plan-duration">Duration</div>
+          <div class="charge-price" id="sub-plan-price">₹ 0 /-</div>
+          <div class="activation-note">
+            Subscription Plan Charge<br>
+            सब्सक्रिप्शन प्लान चार्ज
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 12px;">
+          <div class="qr-box">
+            <img src="paytm-png.jpeg" alt="Subscription Payment QR Code">
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 25px;">
+          <button class="btn btn-green" onclick="navigateTo('page-sub-payment')">Next: UTR &amp; Screenshot ➔</button>
+          <br>
+          <button class="btn btn-blue" onclick="navigateTo('page-subscriptions')" style="margin-top: 10px;">⬅ Back to Plans</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6C: Subscription UTR & Screenshot Form (After Scanner) -->
+  <div id="page-sub-payment" class="page">
+    <div class="green-container">
+      <div class="payment-info-container">
+        <div class="payment-info-heading">Plan Payment Info.</div>
+
+        <form id="sub-payment-form" onsubmit="submitSubPaymentInfo(event)">
+          <div class="form-group">
+            <label for="subUtrNumber">UTR Number (यूपीआई यूटीआर नंबर)*</label>
+            <input type="text" id="subUtrNumber" name="subUtrNumber" placeholder="12-digit UTR / Ref number" inputmode="numeric" pattern="[A-Za-z0-9]{6,22}" title="Valid UTR number daalein" required>
+          </div>
+
+          <div class="form-group">
+            <label>Upload Payment Screenshot*</label>
+            <div class="file-upload-box">
+              <label for="subPaymentSlip" class="choose-file-btn">Choose File</label>
+              <input type="file" id="subPaymentSlip" accept="image/*" onchange="updateFileName(this, 'sub-file-chosen-label')" required>
+              <span class="file-chosen-text" id="sub-file-chosen-label">No file chosen</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subAmount">Amount (रकम)*</label>
+            <input type="text" id="subAmount" placeholder="Enter amount" required>
+          </div>
+
+          <div style="text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-green">Submit</button>
+            <button type="button" class="btn btn-blue" onclick="navigateTo('page-sub-charges')" style="margin-top: 10px;">⬅ Back</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 7: 2-Minute Timer Page (Leads to Thanks) -->
   <div id="page-timer-final" class="page">
     <div class="green-container">
       <div class="timer-container">
@@ -963,8 +1029,8 @@
       }
     }
 
-    function updateFileName(input) {
-      const label = document.getElementById("file-chosen-label");
+    function updateFileName(input, labelId) {
+      const label = document.getElementById(labelId);
       if (input.files && input.files.length > 0) {
         label.textContent = input.files[0].name;
       } else {
@@ -1052,6 +1118,27 @@
 
     function submitSubscriptionPlan(e) {
       e.preventDefault();
+      const selectedRadio = document.querySelector('input[name="subscriptionPlan"]:checked');
+      if (!selectedRadio) return;
+
+      const title = selectedRadio.getAttribute("data-title") || "Selected Plan";
+      const duration = selectedRadio.getAttribute("data-duration") || "";
+      const price = selectedRadio.getAttribute("data-price") || "";
+      const amount = selectedRadio.getAttribute("data-amount") || "";
+
+      document.getElementById("sub-plan-title").textContent = title;
+      document.getElementById("sub-plan-duration").textContent = duration;
+      document.getElementById("sub-plan-price").textContent = price;
+      document.getElementById("subAmount").value = amount;
+
+      navigateTo('page-sub-charges');
+    }
+
+    function submitSubPaymentInfo(e) {
+      e.preventDefault();
+      const utrValue = document.getElementById("subUtrNumber").value.trim();
+      if (!utrValue) return;
+
       navigateTo('page-timer-final');
       startTwoMinuteTimer('countdown-clock-final', () => {
         navigateTo('page-thanks');
